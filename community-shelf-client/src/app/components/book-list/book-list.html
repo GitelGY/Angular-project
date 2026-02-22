@@ -1,0 +1,46 @@
+<div class="library-container">
+  <header>
+    <h1>📚 CommunityShelf</h1>
+    <div class="stats">
+      ספרים פנויים: <span>{{ bookService.availableBooksCount() }}</span>
+      <button [routerLink]="['/book-new']" class="btn-add">+ הוסף ספר</button>
+    </div>
+  </header>
+
+    <div class="book-grid">
+      <ng-container *ngIf="bookService.books().length; else empty">
+        <div class="book-card"
+             *ngFor="let book of bookService.books(); trackBy: trackById"
+             [class.is-out]="!book.isAvailable">
+          <div class="book-image">
+            <img *ngIf="book.imageUrl; else placeholder" [src]="book.imageUrl" alt="book cover">
+            <ng-template #placeholder><div class="placeholder">📖</div></ng-template>
+          </div>
+
+          <div class="book-info">
+            <h3>{{ book.title }}</h3>
+            <p class="author">מאת: {{ book.author }}</p>
+            <p class="owner">👤 {{ book.owner }}</p>
+            <p class="phone">📞 
+              <a [href]="'tel:' + book.phonenumber">{{ book.phonenumber }}</a>
+            </p>
+            <p class="email">✉️ 
+              <a [href]="'mailto:' + book.email">{{ book.email }}</a>
+            </p>
+            <span class="status-badge" [class.available]="book.isAvailable">
+              {{ book.isAvailable ? '✅ זמין' : '❌ מושאל' }}
+            </span>
+          </div>
+
+          <div class="actions">
+            <button [routerLink]="['/book', book.id]" class="btn-details">פרטים נוספים...</button>
+            <button [routerLink]="['/book-edit', book.id]" class="btn-edit">ערוך ✏️</button>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #empty>
+        <div class="empty-state">המדף כרגע ריק... אולי תוסיפו ספר?</div>
+      </ng-template>
+    </div>
+</div>

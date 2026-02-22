@@ -1,0 +1,45 @@
+<div class="details-container">
+  <!-- <div class="book-cover-large">
+    @if (book?.imageUrl) {
+      <img [src]="book?.imageUrl" alt="cover">
+    } @else {
+      <span>📖</span>
+    }
+  </div> -->
+
+  <div class="book-content">
+    <span class="category-badge">ספר קהילתי</span>
+    <h1>{{ book?.title || 'טוען כותרת...' }}</h1>
+    <p class="author-name">נכתב על ידי {{ book?.author }}</p>
+    
+    <div class="book-status">
+      <span class="status-badge" [class.available]="book?.isAvailable">
+        {{ book?.isAvailable ? '✅ זמין' : '❌ מושאל' }}
+      </span>
+    </div>
+
+    <div class="owner-section">
+      <h3>פרטי בעל הספר:</h3>
+      <div class="owner-info">
+        <p><strong>שם בעל הספר:</strong> {{ book?.owner }}</p>
+        <p><strong>טלפון:</strong> 
+          <a [href]="'tel:' + book?.phonenumber" class="phone-link">{{ book?.phonenumber }}</a>
+        </p>
+        <p><strong>אימייל:</strong> 
+          <a [href]="'mailto:' + book?.email" class="email-link">{{ book?.email }}</a>
+        </p>
+      </div>
+    </div>
+    
+    <div class="description">
+      <p>
+        זהו ספר מרתק שנמצא במדף הקהילתי שלנו. השימוש ב-Routing מאפשר לנו להציג את הפרטים 
+        של ספר מספר {{ bookId }} בצורה דינמית.
+      </p>
+    </div>
+
+    <div class="actions">
+          <a routerLink="/" class="back-link">→ חזרה למדף הספרים</a>
+    </div>
+  </div>
+</div>

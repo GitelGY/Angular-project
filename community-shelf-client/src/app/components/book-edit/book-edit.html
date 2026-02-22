@@ -1,0 +1,127 @@
+<div class="edit-container">
+  <div class="edit-header">
+    <h1>{{ isEditMode ? 'ערוך ספר' : 'הוסף ספר חדש' }}</h1>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSave()" class="edit-form">
+    <div class="form-group">
+      <label for="title">כותרת *</label>
+      <input
+        id="title"
+        type="text"
+        formControlName="title"
+        class="form-control"
+        placeholder="הכנס כותרת"
+        [disabled]="loading"
+      />
+      <span class="error" *ngIf="form.get('title')?.invalid && form.get('title')?.touched">
+        כותרת חייבת להיות לפחות 2 תווים
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="author">מחבר *</label>
+      <input
+        id="author"
+        type="text"
+        formControlName="author"
+        class="form-control"
+        placeholder="הכנס שם מחבר"
+        [disabled]="loading"
+      />
+      <span class="error" *ngIf="form.get('author')?.invalid && form.get('author')?.touched">
+        שם מחבר חייב להיות לפחות 2 תווים
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="owner">בעל הספר *</label>
+      <input
+        id="owner"
+        type="text"
+        formControlName="owner"
+        class="form-control"
+        placeholder="הכנס שם בעל הספר"
+        [disabled]="loading"
+      />
+      <span class="error" *ngIf="form.get('owner')?.invalid && form.get('owner')?.touched">
+        שם בעל הספר חייב להיות לפחות 2 תווים
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="phonenumber">מספר טלפון *</label>
+      <input
+        id="phonenumber"
+        type="tel"
+        formControlName="phonenumber"
+        class="form-control"
+        placeholder="הכנס מספר טלפון (למשל: 050-1234567)"
+        [disabled]="loading"
+      />
+      <span class="error" *ngIf="form.get('phonenumber')?.invalid && form.get('phonenumber')?.touched">
+        מספר טלפון אינו חוקי
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="email">אימייל *</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        class="form-control"
+        placeholder="הכנס כתובת אימייל"
+        [disabled]="loading"
+      />
+      <span class="error" *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+        כתובת אימייל אינה חוקית
+      </span>
+    </div>
+
+    <div class="form-group checkbox">
+      <label for="isAvailable">
+        <input
+          id="isAvailable"
+          type="checkbox"
+          formControlName="isAvailable"
+          [disabled]="loading"
+        />
+        <span>זמין</span>
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="form.invalid || loading"
+      >
+        {{ loading ? 'שומר...' : (isEditMode ? 'עדכן' : 'הוסף') }}
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="onCancel()"
+        [disabled]="loading"
+      >
+        ביטול
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-danger"
+        *ngIf="isEditMode"
+        (click)="onDelete()"
+        [disabled]="loading"
+      >
+        {{ loading ? 'מוחק...' : 'מחק' }}
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,90 @@
+// שימוש באותם משתנים לעקביות
+$primary: #6366f1;
+$text-main: #1e293b;
+$bg-details: #ffffff;
+
+.details-container {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 30px;
+  direction: rtl;
+  font-family: 'Segoe UI', sans-serif;
+  background: $bg-details;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+
+  // רספונסיביות - בנייד זה יהיה אחד מתחת לשני
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .book-cover-large {
+    flex: 1;
+    max-width: 300px;
+    background: #f1f5f9;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+    min-height: 400px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+  }
+
+  .book-content {
+    flex: 2;
+    
+    .category-badge {
+      background: rgba($primary, 0.1);
+      color: $primary;
+      padding: 5px 15px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: $text-main;
+      margin: 15px 0;
+    }
+
+    .author-name {
+      font-size: 1.2rem;
+      color: #64748b;
+      margin-bottom: 25px;
+    }
+
+    .description {
+      line-height: 1.8;
+      color: #475569;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 20px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 30px;
+      color: $primary;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform 0.2s;
+
+      &:hover {
+        transform: translateX(-5px); // אפקט חזור קטן
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# Angular
+/Client/node_modules/
+/Client/dist/
+/Client/.angular/
+
+# .NET
+/Server/bin/
+/Server/obj/
+/Server/.vs/
+/Server/appsettings.Development.json
