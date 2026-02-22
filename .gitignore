@@ -1,10 +1,21 @@
-# Angular
-/Client/node_modules/
-/Client/dist/
-/Client/.angular/
+# --- Angular (community-shelf-client) ---
+community-shelf-client/node_modules/
+community-shelf-client/.angular/
+community-shelf-client/dist/
+community-shelf-client/.vscode/
+community-shelf-client/.DS_Store
 
-# .NET
-/Server/bin/
-/Server/obj/
-/Server/.vs/
-/Server/appsettings.Development.json
+# --- .NET (server) ---
+server/**/bin/
+server/**/obj/
+server/**/.vs/
+server/**/TestResults/
+server/**/appsettings.Development.json
+server/**/*.user
+server/**/*.suo
+server/**/*.sln.dotSettings.user
+
+# --- General ---
+.env
+.DS_Store
+Thumbs.db
